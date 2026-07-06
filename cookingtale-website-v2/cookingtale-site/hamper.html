@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Custom Hamper — cooking tale</title>
+<meta name="description" content="Build a custom gift hamper with homemade cookies, brownies, blondies & candles. Order directly on WhatsApp.">
+<meta name="theme-color" content="#E36B9F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4943B'/><circle cx='35' cy='40' r='7' fill='%233D1C00'/><circle cx='62' cy='32' r='6' fill='%233D1C00'/><circle cx='55' cy='58' r='8' fill='%233D1C00'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hdr">
+  <button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.hdr-nav').classList.toggle('open')">
+    <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <nav class="hdr-nav">
+    <a href="index.html#menu">Cookies</a>
+    <a href="index.html#menu">Brownies</a>
+    <a href="index.html#menu">Blondies</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <div class="hdr-logo"><a href="index.html">cooking <b>tale</b></a></div>
+  <div class="hdr-actions">
+    <a class="hdr-icon" href="https://www.instagram.com/the.cooking.tale/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="hb-wrap">
+
+  <div class="hb-intro">
+    <div>
+      <h1>🎁 Build Your Custom Hamper</h1>
+      <p>Pick your favourites — we'll pack everything in beautiful cooking tale gift packaging and confirm on WhatsApp.</p>
+    </div>
+    <div class="hb-steps">
+      <div class="hb-step"><div class="hb-step-n">1</div><div class="hb-step-l">Pick items</div></div>
+      <div class="hb-step"><div class="hb-step-n">2</div><div class="hb-step-l">Gift note</div></div>
+      <div class="hb-step"><div class="hb-step-n">3</div><div class="hb-step-l">WhatsApp</div></div>
+    </div>
+  </div>
+
+  <div class="hb-layout">
+    <div>
+      <div class="hb-cats">
+        <button class="hb-cat on" data-cat="all">All items</button>
+        <button class="hb-cat" data-cat="brownies">🍫 Brownies</button>
+        <button class="hb-cat" data-cat="blondies">✨ Blondies</button>
+        <button class="hb-cat" data-cat="cookies">🍪 Cookies</button>
+        <button class="hb-cat" data-cat="candles">🕯️ Candles</button>
+      </div>
+      <div id="hb-sections"></div>
+    </div>
+
+    <div class="hb-right">
+      <div class="hb-summary">
+        <div class="hb-sum-h"><h3>Your hamper</h3><span class="hb-count" id="hb-count">0 items</span></div>
+        <div id="hb-list"><div class="hb-empty">Add items to build your hamper</div></div>
+        <div class="hb-total"><span class="hb-total-l">Estimated total</span><span class="hb-total-v" id="hb-total">₹0</span></div>
+      </div>
+      <div class="hb-form">
+        <div class="hb-gap">
+          <label for="hb-note">Gift message (optional)</label>
+          <textarea id="hb-note" rows="3" placeholder="e.g. Happy Birthday! 💕"></textarea>
+        </div>
+        <div class="hb-gap">
+          <label for="hb-date">Preferred delivery date</label>
+          <input type="date" id="hb-date">
+        </div>
+        <button class="hb-wa-btn" id="hb-wa" disabled>📱 Order via WhatsApp</button>
+        <div class="hb-hint">Delivery charges extra · We'll confirm availability on WhatsApp</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var WA='918076889284';
+var qty={},cookieSizes={},candleScents={jar:'Mogra',tl:'Assorted Mix'};
+
+var DATA={
+  brownies:{label:'🍫 Brownies',sub:'Box of 9 pieces · 450g',items:{
+    tcb:{n:'Triple Chocolate Brownie',d:'Dark, milk & white chocolate',p:699},
+    wb:{n:'Walnut Brownie',d:'Classic with crunchy walnuts',p:749},
+    fnob:{n:'Fruit & Nut Oreo Brownie',d:'Oreo crunch + dried fruit + nuts',p:849},
+    cob:{n:'Coconut Brownie',d:'Toasted coconut + dark chocolate',p:799},
+    bb:{n:'Biscoff Brownie',d:'Real Lotus Biscoff swirl',p:1099},
+    mb:{n:'Monster Brownie',d:'Loaded, over-the-top indulgence',p:1149}
+  }},
+  blondies:{label:'✨ Blondies',sub:'Box of 9 pieces · 450g',items:{
+    rpb:{n:'Rose Pistachio Blondie',d:'Rose water + premium pistachios',p:1099},
+    alb:{n:'Almond Blondie',d:'Buttery base + whole almonds',p:849}
+  }},
+  cookies:{label:'🍪 Cookies',sub:'Choose size per cookie',items:{
+    tcc:{n:'Triple Chocolate Cookie',sizes:{250:499,500:899,1000:1699}},
+    nkc:{n:'Nankhatai',sizes:{250:249,500:449,1000:849}},
+    vcc:{n:'Vanilla Chocochip Cookie',sizes:{250:399,500:749,1000:1399}},
+    buc:{n:'Butter Cookie',sizes:{250:299,500:549,1000:999}},
+    cac:{n:'Cashew Cookie',sizes:{250:399,500:749,1000:1399}},
+    alc:{n:'Almond Cranberry Cookie',sizes:{250:399,500:749,1000:1399}},
+    mdf:{n:'Mix Dry Fruit Cookie',sizes:{250:499,500:899,1000:1699}}
+  }},
+  candles:{label:'🕯️ Candles',sub:'Soy wax · natural essential oils',items:{
+    jar:{n:'Soy Jar Candle',d:'100g · burns ~25hrs',p:349,scents:['Mogra','Ocean Dream','Orange','British Rose','Lavender','Fresh Oudh','Iceberg','Custom']},
+    tl:{n:'Soy Tealight Set',d:'Set of 4 · ~3-4hrs each',p:149,scents:['Assorted Mix','Mogra','Ocean Dream','Orange','British Rose','Lavender','Fresh Oudh','Iceberg','Custom']}
+  }}
+};
+
+function fmt(n){return '₹'+n.toLocaleString('en-IN');}
+
+function build(){
+  var host=document.getElementById('hb-sections');
+  var html='';
+  Object.keys(DATA).forEach(function(cat){
+    var sec=DATA[cat];
+    html+='<div class="hb-sec" id="sec-'+cat+'"><div class="hb-sec-h">'+sec.label+' <span>'+sec.sub+'</span></div>';
+    Object.keys(sec.items).forEach(function(id){
+      var it=sec.items[id];
+      html+='<div class="hb-row">';
+      html+='<div class="hb-row-info"><div class="hb-row-name">'+it.n+'</div>';
+      if(it.sizes){
+        cookieSizes[id]=250;
+        html+='<select class="hb-sel" data-size="'+id+'">';
+        Object.keys(it.sizes).forEach(function(sz){
+          var lbl=sz>=1000?'1 kg':sz+'g';
+          html+='<option value="'+sz+'">'+lbl+' — '+fmt(it.sizes[sz])+'</option>';
+        });
+        html+='</select>';
+      } else if(it.scents){
+        html+='<select class="hb-sel" data-scent="'+id+'">';
+        it.scents.forEach(function(s){html+='<option>'+s+'</option>';});
+        html+='</select>';
+        html+='<div class="hb-row-meta">'+it.d+' · '+fmt(it.p)+' each</div>';
+      } else {
+        html+='<div class="hb-row-meta">'+it.d+'</div>';
+      }
+      html+='</div>';
+      var price=it.p||it.sizes[250];
+      html+='<div class="hb-row-price" id="pp-'+id+'">'+fmt(price)+'</div>';
+      html+='<div class="hb-qty"><button class="hb-qb" data-minus="'+id+'">−</button><span class="hb-qn" id="q-'+id+'">0</span><button class="hb-qb" data-plus="'+id+'">+</button></div>';
+      html+='</div>';
+    });
+    html+='</div>';
+  });
+  host.innerHTML=html;
+}
+
+function getPrice(id){
+  for(var cat in DATA){
+    if(DATA[cat].items[id]){
+      var it=DATA[cat].items[id];
+      return it.sizes?it.sizes[cookieSizes[id]||250]:it.p;
+    }
+  }
+  return 0;
+}
+function getName(id){
+  for(var cat in DATA){if(DATA[cat].items[id])return DATA[cat].items[id].n;}
+  return id;
+}
+function getDetail(id){
+  for(var cat in DATA){
+    if(DATA[cat].items[id]){
+      var it=DATA[cat].items[id];
+      if(it.sizes){var sz=cookieSizes[id]||250;return sz>=1000?'1kg':sz+'g';}
+      if(it.scents)return candleScents[id]||'';
+      return 'box of 9';
+    }
+  }
+  return '';
+}
+
+function render(){
+  var items=[],total=0,count=0;
+  Object.keys(qty).forEach(function(id){
+    var q=qty[id];if(q<1)return;
+    var p=getPrice(id),s=q*p;
+    total+=s;count+=q;
+    items.push({id:id,q:q,p:p,s:s});
+  });
+  document.getElementById('hb-count').textContent=count+' item'+(count!==1?'s':'');
+  document.getElementById('hb-total').textContent=fmt(total);
+  var list=document.getElementById('hb-list');
+  var btn=document.getElementById('hb-wa');
+  if(!items.length){
+    list.innerHTML='<div class="hb-empty">Add items to build your hamper</div>';
+    btn.disabled=true;return;
+  }
+  list.innerHTML=items.map(function(it){
+    return '<div class="hb-item"><div><div class="hb-item-n">'+getName(it.id)+'</div><div class="hb-item-q">'+getDetail(it.id)+' · ×'+it.q+' · '+fmt(it.p)+' each</div></div><div class="hb-item-p">'+fmt(it.s)+'</div></div>';
+  }).join('');
+  btn.disabled=false;
+}
+
+document.addEventListener('click',function(e){
+  var plus=e.target.closest('[data-plus]');
+  var minus=e.target.closest('[data-minus]');
+  var cat=e.target.closest('.hb-cat');
+  if(plus){var id=plus.dataset.plus;qty[id]=(qty[id]||0)+1;document.getElementById('q-'+id).textContent=qty[id];render();}
+  if(minus){var id=minus.dataset.minus;qty[id]=Math.max(0,(qty[id]||0)-1);document.getElementById('q-'+id).textContent=qty[id];render();}
+  if(cat){
+    document.querySelectorAll('.hb-cat').forEach(function(c){c.classList.remove('on');});
+    cat.classList.add('on');
+    var sel=cat.dataset.cat;
+    document.querySelectorAll('.hb-sec').forEach(function(s){
+      s.classList.toggle('hide',sel!=='all'&&s.id!=='sec-'+sel);
+    });
+  }
+});
+
+document.addEventListener('change',function(e){
+  if(e.target.dataset.size){
+    var id=e.target.dataset.size;
+    cookieSizes[id]=parseInt(e.target.value);
+    document.getElementById('pp-'+id).textContent=fmt(getPrice(id));
+    render();
+  }
+  if(e.target.dataset.scent){
+    candleScents[e.target.dataset.scent]=e.target.value;
+    render();
+  }
+});
+
+document.getElementById('hb-wa').addEventListener('click',function(){
+  var lines=[],total=0;
+  Object.keys(qty).forEach(function(id){
+    var q=qty[id];if(q<1)return;
+    var p=getPrice(id),s=q*p;total+=s;
+    lines.push(q+'x '+getName(id)+' ('+getDetail(id)+') — '+fmt(s));
+  });
+  var note=(document.getElementById('hb-note').value||'').trim();
+  var date=document.getElementById('hb-date').value||'';
+  var msg="Hi! I'd like to order a custom hamper from cooking tale:\n\n"+lines.join('\n')+'\n\nEstimated total: '+fmt(total);
+  if(date)msg+='\nPreferred delivery date: '+date;
+  if(note)msg+='\nGift message: "'+note+'"';
+  msg+='\n\nPlease confirm availability and delivery charges. Thank you!';
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank');
+});
+
+build();render();
+})();
+</script>
+</body>
+</html>
